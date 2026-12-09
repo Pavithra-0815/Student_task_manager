@@ -1,0 +1,136 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Task Manager</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="header">
+        <div class="logo">🎓 Student Task Manager</div>
+        <p>Organize your studies. Achieve your goals.</p>
+    </header>
+
+    <main class="container">
+
+        <section class="welcome">
+            <h1>My Study Dashboard</h1>
+            <p>Manage your assignments and stay productive!</p>
+        </section>
+
+        <!-- Dashboard statistics -->
+        <section class="stats">
+
+            <div class="stat-card">
+                <span>📚 Total Tasks</span>
+                <h2 id="totalTasks">0</h2>
+            </div>
+
+            <div class="stat-card">
+                <span>⏳ Pending Tasks</span>
+                <h2 id="pendingTasks">0</h2>
+            </div>
+
+            <div class="stat-card">
+                <span>✅ Completed Tasks</span>
+                <h2 id="completedTasks">0</h2>
+            </div>
+
+        </section>
+
+        <!-- Add task form -->
+        <section class="task-form-section">
+
+            <h2>➕ Add New Task</h2>
+
+            <form id="taskForm">
+
+                <div class="form-group">
+                    <label for="taskName">Task Name</label>
+                    <input
+                        type="text"
+                        id="taskName"
+                        placeholder="Enter your assignment or task"
+                        required
+                        maxlength="100"
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="subject">Subject</label>
+                    <input
+                        type="text"
+                        id="subject"
+                        placeholder="Enter subject name"
+                        required
+                        maxlength="60"
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="dueDate">Due Date</label>
+                    <input type="date" id="dueDate" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="priority">Priority</label>
+                    <select id="priority">
+                        <option value="High">High</option>
+                        <option value="Medium" selected>Medium</option>
+                        <option value="Low">Low</option>
+                    </select>
+                </div>
+
+                <button type="submit" class="add-btn">
+                    + Add Task
+                </button>
+
+            </form>
+        </section>
+
+        <!-- Task list -->
+        <section class="task-list-section">
+
+            <div class="list-heading">
+                <h2>📋 My Tasks</h2>
+            </div>
+
+            <div class="controls">
+
+                <input
+                    type="search"
+                    id="searchInput"
+                    placeholder="🔍 Search tasks..."
+                >
+
+                <select id="filterTasks">
+                    <option value="All">All Tasks</option>
+                    <option value="Pending">Pending</option>
+                    <option value="Completed">Completed</option>
+                </select>
+
+            </div>
+
+            <div id="taskList">
+                <!-- Tasks will appear here -->
+            </div>
+
+            <button id="clearCompleted" class="clear-btn" type="button">
+                Clear Completed Tasks
+            </button>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <p>© 2026 Student Task Manager | Designed for Students 🎓</p>
+    </footer>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
